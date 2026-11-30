@@ -68,7 +68,9 @@ body {
 .shell {
   max-width: 820px;
   margin: 0 auto;
-  height: 100%;
+  height: auto;
+  min-height: 55%;
+  max-height: 100%;
   display: grid;
   grid-template-rows: auto 1fr auto;
   background: #ffffff;
@@ -78,7 +80,9 @@ body {
 
 @media (min-width: 860px) {
   .shell {
-    height: calc(100% - 32px);
+    height: auto;
+    min-height: 55%;
+    max-height: calc(100% - 32px);
     margin: 16px auto;
     border: 1px solid var(--border);
     border-radius: var(--radius);
@@ -457,7 +461,9 @@ body {
 /* ---------- responsive mobile & small-screen styles ---------- */
 @media (max-width: 600px) {
   .shell {
-    height: 100%;
+    height: auto;
+    min-height: 55%;
+    max-height: 100%;
     border: 0;
     border-radius: 0;
     margin: 0;
