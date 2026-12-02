@@ -71,7 +71,6 @@ class QueryRewriter:
             try:
                 llm_rewritten = self._llm_rewrite(clean_query, messages, effective_key)
                 if llm_rewritten and len(llm_rewritten) >= 3:
-                    logger.info(f"[QueryRewriter] LLM rewrite: '{clean_query}' -> '{llm_rewritten}'")
                     return llm_rewritten
             except Exception as e:
                 logger.debug(f"[QueryRewriter] LLM rewrite fallback triggered: {e}")

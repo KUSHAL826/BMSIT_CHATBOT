@@ -776,8 +776,6 @@ class RAGService:
                 corrections[stem] = matches
                 expanded.extend(matches)
 
-        if corrections:
-            logger.info("[RAG] Spelling repaired: %s", corrections)
         return expanded, corrections
 
     def retrieve(self, query, top_k=None, enable_rerank=True):

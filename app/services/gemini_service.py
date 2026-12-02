@@ -188,7 +188,6 @@ class GeminiService:
         # 1. Prompt Injection
         for pattern in cls.INJECTION_PATTERNS:
             if re.search(pattern, msg_lower):
-                logger.warning(f"[Guardrail] Prompt injection attempt intercepted: {message}")
                 return False, (
                     "⚠️ **Security Notice**: Your query contains instructions that violate security guidelines. "
                     "I am strictly programmed as the BMSITM College AI Assistant and cannot alter my guidelines or reveal internal configurations."
@@ -209,7 +208,6 @@ class GeminiService:
                 or re.search(pattern, leet_clean_collapsed)
                 or re.search(pattern, despaced)
             ):
-                logger.warning(f"[Guardrail] Inappropriate language intercepted: {message}")
                 return False, (
                     "🕊️ **Community Guidelines**: We maintain a respectful, educational environment for students and visitors. "
                     "Please keep interactions courteous. How may I assist you with information about BMSITM?"

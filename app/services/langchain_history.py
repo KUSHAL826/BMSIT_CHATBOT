@@ -251,7 +251,6 @@ class LangChainHistoryManager:
             try:
                 reformulated = self._llm_reformulate(msg_clean, messages, api_key)
                 if reformulated and len(reformulated) >= 3:
-                    logger.info(f"[HistoryManager] Reformulated: '{msg_clean}' -> '{reformulated}'")
                     return reformulated
             except Exception as e:
                 logger.debug(f"[HistoryManager] Fast LLM reformulation skipped: {e}")
